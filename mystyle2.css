@@ -1,0 +1,377 @@
+/* 1. UNIVERSAL RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+body {
+    background: #ffd600;
+    color: #fff;
+    overflow-x: hidden;
+    padding-top: 70px; /* Space for fixed top-bar */
+}
+
+/* 2. TOP BAR & NAVIGATION */
+.top-bar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+    z-index: 1000;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.top-left {
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.home-link {
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 0.8rem;
+    padding: 10px 24px;
+    border-radius: 40px;
+    background: #fff;
+    color: #000;
+    transition: 0.3s ease;
+}
+
+.home-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 214, 0, 0.4);
+}
+
+/* 3. HERO & MARQUEE */
+.hero {
+    padding: 80px 0 40px;
+    text-align: center;
+}
+
+.marquee-full {
+    font-size: 15vw;
+    font-weight: 900;
+    white-space: nowrap;
+    overflow: hidden;
+    color: #1a1a1a; /* Subtle dark text */
+}
+
+.marquee-full span {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.hero-text {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    margin-top: -40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* 4. CONTACT LAYOUT */
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 60px 5%;
+}
+
+.contact-flex {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+/* 5. GLOW CARDS (Left Side) */
+.contact-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.info-card {
+    background: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    border-radius: 24px;
+    padding: 40px;
+    transition: 0.4s ease;
+}
+
+.info-card:hover {
+    border-color: #000000;
+    box-shadow: 0 0 40px rgba(255, 214, 0, 0.15);
+}
+
+.tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #000000;
+    margin-bottom: 10px;
+    font-weight: 900;
+}
+
+.info-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* 6. F&B FORM (Right Side) */
+.contact-form-area {
+    flex: 1.5;
+}
+
+.fnb-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-row {
+    display: flex;
+    gap: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.input-group input, 
+.input-group select, 
+.input-group textarea {
+    width: 100%;
+    background: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    padding: 18px;
+    color: #fff;
+    border-radius: 12px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-color: #090909;
+}
+
+.submit-btn {
+    background: #040404;
+    color: #fefdfc;
+    border: none;
+    padding: 22px;
+    font-weight: 900;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 214, 0, 0.3);
+}
+
+/* 7. FOOTER */
+.footer-marquee {
+    background: #0b0b0b;
+    color: #ffd600;
+    padding: 40px 0;
+    margin-top: 100px;
+}
+
+.footer-marquee .marquee-full {
+    color: #ffd600;
+    font-size: 5vw;
+}
+
+/* 8. RESPONSIVE */
+@media (max-width: 900px) {
+    .contact-flex { flex-direction: column; }
+    .input-row { flex-direction: column; }
+    .top-bar { padding: 0 20px; }
+}
+/* NAVBAR STYLING */
+.top-nav {
+    background-color: #000;
+    width: 100%;
+    padding: 30px 0; /* Adjust height based on preference */
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1400px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo Text */
+.logo {
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+/* Yellow Accent for About (Active Link) */
+.nav-links a.active {
+    color: #ffd600;
+}
+
+/* Hover Effect */
+.nav-links a:hover {
+    color: #ffd600;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .nav-links {
+        gap: 20px;
+    }
+}
+
+/* 1. BASE STYLES */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: #ffd600; color: #fff; overflow-x: hidden; line-height: 1.6; }
+
+/* 2. NAVIGATION */
+.top-nav { background: #000; padding: 25px 0; border-bottom: 1px solid #1a1a1a; position: fixed; width: 100%; top: 0; z-index: 1000; }
+.nav-container { width: 90%; max-width: 1400px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; }
+.nav-links a { color: #fff; text-decoration: none; font-weight: 700; margin-left: 30px; font-size: 0.85rem; transition: 0.3s; }
+.nav-links a.active, .nav-links a:hover { color: #ffd600; }
+
+/* 3. HERO & MARQUEE */
+.hero { padding: 140px 0 60px; text-align: center; }
+.marquee-full { overflow: hidden; white-space: nowrap; display: flex; font-size: 12vw; font-weight: 900; color: #0a0a0a; text-transform: uppercase; }
+.marquee-full span { display: inline-block; animation: scroll 20s linear infinite; }
+.reverse span { animation-direction: reverse; }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.hero-text { font-size: 4rem; font-weight: 900; margin-top: -60px; position: relative; z-index: 1; text-transform: uppercase; }
+
+/* 4. MAIN LAYOUT */
+.container { width: 90%; max-width: 1300px; margin: auto; padding-bottom: 100px; }
+.contact-flex { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; margin-bottom: 100px; }
+
+/* 5. CARDS & GLOW */
+.info-card { background: #0a0a0a; border: 1px solid #1a1a1a; padding: 40px; border-radius: 25px; margin-bottom: 25px; transition: 0.4s; }
+.glow-box:hover { border-color: #ffd600; box-shadow: 0 0 40px rgba(255, 214, 0, 0.1); transform: translateY(-5px); }
+.tag { color: #ffd600; font-weight: 900; font-size: 0.7rem; letter-spacing: 2px; }
+.info-card h3 { font-size: 1.4rem; margin: 10px 0; }
+.info-card p { color: #7d7b7b; font-size: 0.9rem; }
+
+/* 6. FORM STYLING */
+.fnb-form { background: #ffd600; padding: 50px; border-radius: 30px; color: #000; }
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.input-group { margin-bottom: 25px; }
+.input-group label { display: block; font-weight: 900; font-size: 0.75rem; margin-bottom: 8px; }
+.input-group input, .input-group select, .input-group textarea { 
+    width: 100%; padding: 15px; border: 2px solid #000; background: transparent; 
+    font-weight: 700; font-size: 1rem; border-radius: 10px; outline: none;
+}
+
+/* 7. BUTTON SUCCESS ANIMATION */
+.submit-btn { 
+    width: 100%; background: #000; color: #fff; padding: 20px; border: none; 
+    border-radius: 15px; font-weight: 900; cursor: pointer; transition: 0.3s; 
+}
+.submit-btn.success { background: #fff; color: #000; transform: scale(1.02); }
+
+/* 8. MAP & FOOTER */
+.map-section { margin-top: 50px; text-align: center; }
+.map-container { border-radius: 30px; overflow: hidden; filter: grayscale(1) invert(0.9); transition: 0.5s; }
+.map-container:hover { filter: grayscale(0); }
+.map-tag { margin-top: 20px; font-weight: 900; color: #ffd600; }
+
+.footer-marquee { background: #ffd600; color: #000; padding: 30px 0; }
+.footer-marquee .marquee-full { color: #000; font-size: 3vw; }
+.footer-bottom { text-align: center; padding: 40px; color: #ffffff; font-size: 0.8rem; font-weight: 700; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .contact-flex { grid-template-columns: 1fr; }
+    .hero-text { font-size: 2.5rem; }
+    .input-row { grid-template-columns: 1fr; }
+}
+/* --- FOOTER --- */
+        footer { background: #000; color: #fff; padding: 50px; text-align: center; }
+
+        /* 1. Global Grey Font for body text */
+body {
+    background: #ffd600;
+    color: #fbf9f9; /* A soft, modern light grey */
+    font-family: 'Inter', sans-serif;
+}
+
+/* 2. Headlines (Keeping them slightly brighter for readability) */
+h1, h2, h3 {
+    color: #e0e0e0; /* Very light grey/off-white */
+}
+
+/* 3. The Info Cards (Left Side) */
+.info-card h3 {
+    color: #ffd600; /* Keeping headlines yellow or bright */
+}
+
+.info-card p {
+    color: #fffefe; /* Mid-tone grey for descriptions */
+}
+
+/* 4. The Form Inputs (Inside the Yellow Box) */
+/* This makes the placeholder text and input text look professional */
+.input-group input, 
+.input-group select, 
+.input-group textarea { 
+    color: #0b0b0b; /* Darker grey for contrast against the yellow background */
+    border: 2px solid #000;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #060606; /* Grey placeholder text */
+}
+
+/* 5. Footer Text */
+.footer-bottom p {
+    color: #ffffff; /* Subtle dark grey for the copyright area */
+}
